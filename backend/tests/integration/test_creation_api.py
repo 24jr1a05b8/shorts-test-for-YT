@@ -91,6 +91,9 @@ def test_get_project_after_create(client):
     assert resp.json()["id"] == created["id"]
     assert resp.json()["topic"] == TOPIC
     assert resp.json()["status"] == "draft"
+    assert resp.json()["plan"] is None
+    assert resp.json()["sections"] == []
+    assert resp.json()["scenes"] == []
 
 
 def test_get_missing_project_returns_404(client):

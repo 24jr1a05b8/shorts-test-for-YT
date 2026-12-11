@@ -11,6 +11,7 @@ from sqlalchemy.orm import sessionmaker
 from app.api import deps
 from app.db import Base, get_session
 from app.main import app
+from app.models.video_asset import AssetStatus, SourceType, VideoAsset
 from app.storage.base import LocalStorageBackend
 
 FIXTURES_DIR = Path(__file__).parent.parent / "fixtures"
@@ -22,6 +23,7 @@ def client(tmp_path, monkeypatch):
     engine = create_engine(f"sqlite:///{tmp_path}/test.db", connect_args={"check_same_thread": False})
     Base.metadata.create_all(bind=engine)
     TestSession = sessionmaker(bind=engine)
+    app.state.test_session_factory = TestSession
 
     def override_get_session():
         session = TestSession()
@@ -41,12 +43,19 @@ def client(tmp_path, monkeypatch):
         yield c
 
     app.dependency_overrides.clear()
+    del app.state.test_session_factory
 
 
 def test_health_check(client):
     resp = client.get("/health")
     assert resp.status_code == 200
     assert resp.json() == {"status": "ok"}
+
+
+def test_list_videos_is_empty(client):
+    resp = client.get("/api/videos")
+    assert resp.status_code == 200
+    assert resp.json() == []
 
 
 def test_upload_valid_video(client):
@@ -66,6 +75,24 @@ def test_upload_valid_video(client):
     assert body["height"] == 240
     assert body["duration_seconds"] > 0
     assert "id" in body
+
+
+def test_list_videos_includes_uploaded_video(client):
+    with client.app.state.test_session_factory() as session:
+        video = VideoAsset(
+            source_type=SourceType.UPLOAD,
+            source_reference="sample_valid.mp4",
+            original_filename="sample_valid.mp4",
+            status=AssetStatus.READY,
+            rights_confirmed=True,
+        )
+        session.add(video)
+        session.commit()
+        video_id = video.id
+
+    resp = client.get("/api/videos")
+    assert resp.status_code == 200
+    assert [item["id"] for item in resp.json()] == [video_id]
 
 
 def test_upload_unsupported_extension_returns_422(client):

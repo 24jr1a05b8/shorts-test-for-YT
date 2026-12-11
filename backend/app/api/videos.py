@@ -95,6 +95,16 @@ def ingest_youtube_video(
     return response
 
 
+@router.get("", response_model=list[VideoAssetResponse])
+def list_videos(session: Session = Depends(get_session)):
+    assets = (
+        session.query(VideoAsset)
+        .order_by(VideoAsset.created_at.desc(), VideoAsset.id.desc())
+        .all()
+    )
+    return [VideoAssetResponse.model_validate(asset) for asset in assets]
+
+
 @router.get("/{video_id}", response_model=VideoAssetResponse)
 def get_video(video_id: str, session: Session = Depends(get_session)):
     asset = session.get(VideoAsset, video_id)

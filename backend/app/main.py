@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.api.candidates import router as candidates_router
 from app.api.creation import router as creation_router
@@ -108,3 +110,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONR
             "message": "An unexpected error occurred. Please try again or contact support.",
         },
     )
+
+
+frontend_dir = Path(__file__).resolve().parents[2] / "frontend"
+app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")

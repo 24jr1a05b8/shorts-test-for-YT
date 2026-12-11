@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Manage your video library and create short-form stories with ClipMiner."
+    />
+    <meta name="theme-color" content="#f7f8fc" />
+    <title>ClipMiner — Video workspace</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <button class="sidebar-scrim" id="sidebar-scrim" aria-label="Close navigation"></button>
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#overview" aria-label="ClipMiner home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="2" y="2" width="28" height="28" rx="9" fill="currentColor" />
+              <path d="M19.9 11.6a7 7 0 1 0 0 8.8" stroke="white" stroke-width="2.8" stroke-linecap="round" />
+              <path d="m18.7 12.3 5.2 3.7-5.2 3.7v-7.4Z" fill="white" />
+            </svg>
+          </span>
+          <span class="brand-name">clipminer<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-avatar">S</span>
+          <span class="workspace-copy">
+            <span class="eyebrow">WORKSPACE</span>
+            <strong>Studio workspace</strong>
+          </span>
+          <svg class="switcher-chevron" viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m6 8 4 4 4-4" />
+          </svg>
+        </div>
+
+        <nav class="nav-groups">
+          <div class="nav-group">
+            <span class="nav-label">WORKSPACE</span>
+            <a class="nav-link" data-route="overview" href="#overview">
+              <span class="nav-icon" data-icon="overview"></span>
+              <span>Overview</span>
+            </a>
+            <a class="nav-link" data-route="library" href="#library">
+              <span class="nav-icon" data-icon="library"></span>
+              <span>Video library</span>
+              <span class="nav-count" id="video-count">—</span>
+            </a>
+            <a class="nav-link" data-route="projects" href="#projects">
+              <span class="nav-icon" data-icon="projects"></span>
+              <span>My projects</span>
+              <span class="nav-count" id="project-count">—</span>
+            </a>
+          </div>
+
+          <div class="nav-group">
+            <span class="nav-label">CREATE</span>
+            <a class="nav-link" data-route="studio" href="#studio">
+              <span class="nav-icon" data-icon="studio"></span>
+              <span>Creation studio</span>
+              <span class="nav-new">NEW</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="pipeline-card">
+            <span class="pipeline-icon" data-icon="sparkles"></span>
+            <div>
+              <strong>Made for momentum</strong>
+              <p>From a big idea to a short-form story.</p>
+            </div>
+            <span class="pipeline-decoration" aria-hidden="true"></span>
+          </div>
+          <div class="sidebar-user">
+            <span class="user-avatar">F</span>
+            <span class="sidebar-user-copy">
+              <strong>Your studio</strong>
+              <span>Personal workspace</span>
+            </span>
+            <span class="user-menu-dots" aria-hidden="true">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button
+            class="icon-button mobile-menu-button"
+            id="mobile-menu-button"
+            aria-label="Open navigation"
+            aria-expanded="false"
+          >
+            <span data-icon="menu"></span>
+          </button>
+          <div class="page-heading">
+            <div class="breadcrumbs"><span>Workspace</span><span class="breadcrumb-divider">/</span><strong id="page-breadcrumb">Overview</strong></div>
+            <p id="page-subtitle">A little structure for your next big idea.</p>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box" for="workspace-search">
+              <span data-icon="search" aria-hidden="true"></span>
+              <input id="workspace-search" type="search" placeholder="Search projects" autocomplete="off" />
+              <kbd>/</kbd>
+            </label>
+            <span class="topbar-divider"></span>
+            <button class="button button-primary topbar-create" data-route-to="studio">
+              <span data-icon="plus"></span>
+              <span>New project</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="page-content" id="page-content" tabindex="-1" aria-live="polite">
+          <div class="page-loading" aria-label="Loading workspace">
+            <span class="loading-orb"></span>
+            <span>Preparing your workspace…</span>
+          </div>
+        </main>
+      </div>
+      <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </body>
+</html>

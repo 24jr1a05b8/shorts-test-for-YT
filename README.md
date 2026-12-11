@@ -4,11 +4,12 @@ AI-powered video repurposing platform — identifies high-potential short-form
 moments in long-form video and turns them into ready-to-review vertical
 clips.
 
-This repository is being built phase by phase. **Phase 1 (Video Ingestion)
-is implemented.** See `docs/architecture.md` for the full system design and
+This repository is being built phase by phase. Video ingestion, transcription,
+candidate detection, and the initial autonomous creation workflow are
+implemented. See `docs/architecture.md` for the full system design and
 `docs/phase-log.md` for what has shipped and what's next.
 
-## Current capability (Phase 1)
+## Current capabilities
 
 - Accept a local video upload (`.mp4`, `.mov`, `.mkv`, `.webm`) or a YouTube
   URL.
@@ -18,17 +19,21 @@ is implemented.** See `docs/architecture.md` for the full system design and
 - Extract metadata via ffprobe: duration, resolution, fps, codec, audio
   presence, file size.
 - Persist a normalized `VideoAsset` record.
-- Expose this over a small FastAPI service.
+- Transcribe source videos and detect candidate short-form moments.
+- Create an idea-based project, generate a content plan and script, and
+  produce a storyboard through the creation API.
+- Use the responsive web dashboard, video library, and creation studio at
+  `http://127.0.0.1:8000/`.
 
-Transcription, candidate detection, scoring, clip generation, and everything
-after it are **not yet implemented** — see `docs/architecture.md` Section 5
-for the phase plan.
+Visual generation, narration audio generation, final video rendering, and
+publishing are not yet available. See `docs/architecture.md` Section 5 for
+the phase plan.
 
 ## Requirements
 
 - Python 3.11+ (developed against 3.12)
 - FFmpeg + ffprobe installed and on `PATH`
-- Node.js (only needed once the frontend, Phase 6, exists)
+- Node.js is not required; the web interface is served by FastAPI.
 
 ## Setup
 
@@ -43,9 +48,8 @@ python3 -m venv .venv
 pip install -r requirements.txt
 ```
 
-> Note: `faster-whisper` is listed in `requirements.txt` for Phase 2 but is
-> not required or used by Phase 1. If you want a faster Phase 1 setup, you
-> can skip it for now and install it when Phase 2 starts.
+> Note: `faster-whisper` is used for transcription and downloads its model the
+> first time transcription runs.
 
 ## Running the API server
 
@@ -61,12 +65,16 @@ Then visit `http://127.0.0.1:8000/docs` for interactive API docs, or:
 curl http://127.0.0.1:8000/health
 ```
 
-### API endpoints (Phase 1)
+Open `http://127.0.0.1:8000/` for the web dashboard, video library, and
+creation studio.
+
+### Video API endpoints
 
 | Method | Path | Purpose |
 |---|---|---|
 | POST | `/api/videos/upload` | Upload a local video file (multipart form, field name `file`) |
 | POST | `/api/videos/youtube` | Ingest a YouTube URL (`{"url": "...", "rights_confirmed": true}`) |
+| GET | `/api/videos` | List ingested video assets |
 | GET | `/api/videos/{video_id}` | Fetch a video asset's status and metadata |
 | GET | `/health` | Liveness check |
 

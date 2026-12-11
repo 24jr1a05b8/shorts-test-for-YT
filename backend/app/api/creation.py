@@ -94,7 +94,7 @@ def list_projects(session: Session = Depends(get_session)):
     return [CreationProjectResponse.model_validate(p) for p in service.list_projects()]
 
 
-@router.get("/projects/{project_id}", response_model=CreationProjectResponse)
+@router.get("/projects/{project_id}", response_model=CreationProjectDetailResponse)
 def get_project(project_id: str, session: Session = Depends(get_session)):
     service = CreationProjectService(session=session)
     try:
@@ -104,7 +104,7 @@ def get_project(project_id: str, session: Session = Depends(get_session)):
             status_code=status.HTTP_404_NOT_FOUND,
             detail={"error_code": exc.code, "message": exc.message},
         ) from exc
-    return CreationProjectResponse.model_validate(project)
+    return CreationProjectDetailResponse.model_validate(project)
 
 
 @router.post("/projects/{project_id}/plan", response_model=CreationProjectDetailResponse)
