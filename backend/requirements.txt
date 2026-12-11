@@ -1,0 +1,18 @@
+fastapi==0.115.6
+uvicorn[standard]==0.32.1
+sqlalchemy==2.0.36
+pydantic==2.10.3
+python-multipart==0.0.19
+yt-dlp==2024.12.13
+# Also used at runtime (not just in tests) starting Phase 3, by
+# app/pipeline/llm/anthropic_provider.py, to call the Anthropic API directly
+# without pulling in the full anthropic SDK.
+httpx==0.28.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.24.0
+
+# Transcription (Phase 2, added now per Phase 0 stack decision so the
+# environment is ready; not used by any Phase 1 code path)
+faster-whisper==1.1.0
