@@ -1,4 +1,4 @@
-# ClipMiner (working name)
+# ClipMiner
 
 AI-powered video repurposing platform — identifies high-potential short-form
 moments in long-form video and turns them into ready-to-review vertical
